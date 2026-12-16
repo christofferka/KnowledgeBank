@@ -1,0 +1,9 @@
+[project]
+name = "knowledgebank"
+version = "0.1.0"
+description = "Personal knowledge management application"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit>=1.37",
+    "pydantic>=2.7",
+]

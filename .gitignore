@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.db
+.streamlit/
+.DS_Store
+.idea/
+.vscode/
+uv.lock
