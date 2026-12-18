@@ -34,7 +34,7 @@ The fastest way to try the app. Login is skipped and the app runs as
 one fixed local user.
 
 ```bash
-git clone <this-repo-url> knowledgebank
+git clone https://github.com/christofferka/KnowledgeBank.git knowledgebank
 cd knowledgebank
 uv sync
 KNOWLEDGEBANK_LOCAL=1 uv run streamlit run app.py
