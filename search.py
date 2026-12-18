@@ -1,6 +1,5 @@
 """Custom relevance-based search for KnowledgeBank articles."""
 
-from typing import List, Tuple
 
 from models import Article
 
@@ -15,12 +14,12 @@ def _normalize(text: str) -> str:
     return text.lower().strip()
 
 
-def _split_query(query: str) -> List[str]:
+def _split_query(query: str) -> list[str]:
     """Split a query into lowercase search terms, ignoring empty pieces."""
     return [term for term in _normalize(query).split() if term]
 
 
-def _score_article(article: Article, terms: List[str]) -> int:
+def _score_article(article: Article, terms: list[str]) -> int:
     """Calculate the relevance score of a single article for the given terms."""
     title = _normalize(article.title)
     content = _normalize(article.content)
@@ -48,7 +47,7 @@ def _score_article(article: Article, terms: List[str]) -> int:
     return score
 
 
-def search_articles(articles: List[Article], query: str) -> List[Tuple[Article, int]]:
+def search_articles(articles: list[Article], query: str) -> list[tuple[Article, int]]:
     """Rank articles by relevance to the query.
 
     Returns a list of (article, score) pairs sorted by score descending.
@@ -59,7 +58,7 @@ def search_articles(articles: List[Article], query: str) -> List[Tuple[Article, 
     if not terms:
         return []
 
-    results: List[Tuple[Article, int]] = []
+    results: list[tuple[Article, int]] = []
     for article in articles:
         score = _score_article(article, terms)
         if score > 0:

@@ -4,8 +4,11 @@ __pycache__/
 venv/
 .env
 *.db
-.streamlit/
+.streamlit/*
+!.streamlit/secrets.toml.example
+*.db-wal
+*.db-shm
+*.db.bak-*
 .DS_Store
 .idea/
 .vscode/
-uv.lock
